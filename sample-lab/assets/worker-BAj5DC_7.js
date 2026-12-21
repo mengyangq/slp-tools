@@ -1,0 +1,207 @@
+var OA=Object.defineProperty;var KA=(V,j,X)=>j in V?OA(V,j,{enumerable:!0,configurable:!0,writable:!0,value:X}):V[j]=X;var K=(V,j,X)=>KA(V,typeof j!="symbol"?j+"":j,X);(function(){"use strict";const V=e=>{let A=0;for(let t=1;t<e.length;t++)e[t]>e[A]&&(A=t);return A};function j(e){const A=e.length,t=new Int8Array(A),g=[];for(let s=0;s<A;s++){if(t[s])continue;const i=[];let I=s;for(;!t[I];)t[I]=1,i.push(I),I=e[I];if(t[I]===1){const n=i.slice(i.indexOf(I));n.length>1&&g.push(n.sort((r,l)=>r-l))}for(const n of i)t[n]=2}return g}function X(e){for(let A=0;A<e.length;A++)e[A][A]=-1/0;e[0].fill(-1/0),e[0][0]=0}function EA(e){const A=[];X(e);let t=e.map(V),g=j(t);for(;g.length;){const s=g.pop(),i=new Set(s),I=t.map((a,Q)=>Q).filter(a=>!i.has(a)),n=s.map(a=>e[a][t[a]]),r=n.reduce((a,Q)=>a+Q,0),l=I.map(a=>{let Q=0,C=-1/0;return s.forEach((f,w)=>{const u=e[f][a]-n[w]+r;u>C&&(C=u,Q=w)}),Q}),h=I.map(a=>{let Q=0,C=-1/0;return s.forEach((f,w)=>{e[a][f]>C&&(C=e[a][f],Q=w)}),Q}),B=I.length,o=Array.from({length:B+1},()=>new Float64Array(B+1));for(let a=0;a<B;a++)for(let Q=0;Q<B;Q++)o[a][Q]=e[I[a]][I[Q]];I.forEach((a,Q)=>{o[B][Q]=e[s[l[Q]]][a]-n[l[Q]]+r,o[Q][B]=e[a][s[h[Q]]]}),A.push({tree:t,cyc:s,non:I,mHeads:l,mDeps:h}),e=o,X(e),t=e.map(V),g=j(t)}for(;A.length;){const s=t,{tree:i,cyc:I,non:n,mHeads:r,mDeps:l}=A.pop(),h=n.length,B=s[h],o=new Array(i.length).fill(-1);for(let a=0;a<h;a++)o[n[a]]=s[a]<h?n[s[a]]:I[l[a]];for(const a of I)o[a]=i[a];o[I[r[B]]]=n[B],t=o}return t}function IA(e){let A=1/0;for(const g of e)for(const s of g)Number.isFinite(s)&&s<A&&(A=s);const t=e.map(g=>Float64Array.from(g));for(const g of t)g[0]+=A*t.length;return EA(t)}const nA={nsubj:"subj",csubj:"subj","nsubj:pass":"subj","csubj:pass":"subj","nsubj:outer":"subj_outer","csubj:outer":"subj_outer",obj:"obj"};function fA(e,A){const t=new Map;A.forEach((s,i)=>{const I=nA[s];if(!I)return;const n=e[i+1];t.has(n)||t.set(n,new Map);const r=t.get(n);r.has(I)||r.set(I,[]),r.get(I).push(i+1)});const g=[];for(const[s,i]of t)for(const[I,n]of i)n.length>1&&g.push([s,I,n]);return g}function pA(e,A,t){let g=IA(e);const s=t.map(h=>nA[h]),i=new Map,I=(h,B,o)=>{const a=new Set(i.get(h+","+B)??[]);o&&a.add(o);const Q=A(h,B);let C=-1,f=-1/0;for(let w=0;w<Q.length;w++)a.size&&a.has(s[w])||(C<0||Q[w]>f)&&(f=Q[w],C=w);return[C,f]},n=h=>h.slice(1).map((B,o)=>I(o+1,B)[0]),r=(h,B)=>{let o=0;for(let a=1;a<h.length;a++)o+=e[a][h[a]]+A(a,h[a])[B[a-1]];return o};let l=n(g);for(let h=0;h<5;h++){const B=fA(g,l.map(f=>t[f]));if(!B.length)break;const[o,a,Q]=B[0];let C=null;for(let f=0;f<Q.length;f++){const w=e.map(E=>Float64Array.from(E));Q.forEach((E,S)=>{if(S!==f)for(let D=0;D<g.length;D++)w[E][D]=e[E][D]+I(E,D,D===o?a:void 0)[1]});const u=IA(w),N=n(u);Q.forEach((E,S)=>{S!==f&&u[E]===o&&(N[E-1]=I(E,o,a)[0])});const M=r(u,N);(!C||M>C[0])&&(C=[M,u,N,f])}g=C[1],l=C[2],Q.forEach((f,w)=>{if(w===C[3])return;const u=f+","+o;i.has(u)||i.set(u,new Set),i.get(u).add(a)})}return{heads:g.slice(1),labels:l}}const _=1,gA=(e,A,t,g)=>{const s=t*g,i=A+s+(4-s%4)%4;return new Float32Array(e.slice(i,i+4*t))};function dA(e,A,t,g){const s=new Int8Array(e,A,t*g),i=gA(e,A,t,g),I=new Float32Array(t*g);for(let n=0;n<t;n++)for(let r=0;r<g;r++)I[n*g+r]=s[n*g+r]*i[n];return I}function rA(e){const A=new Float32Array(e.length);for(let t=0;t<e.length;t++){const g=e[t],s=g&32768?-1:1,i=g>>10&31,I=g&1023;A[t]=i===0?s*I*2**-24:i===31?I?NaN:s*(1/0):s*(1+I/1024)*2**(i-15)}return A}class uA{constructor(A,t,g){K(this,"W",{});K(this,"k");K(this,"top");K(this,"pre");K(this,"ids");K(this,"charCache",new Map);K(this,"lastState",0);K(this,"lastCharlm",null);K(this,"W8",{});K(this,"P",null);this.meta=A,this.k=g.exports,this.top=this.k.__heap_base.value+15&-16;for(const[l,h]of Object.entries(A.layout)){if(l==="pretrained_emb.weight")continue;const B=h.shape.reduce((C,f)=>C*f,1),o=h.shape[h.shape.length-1],a=h.kind==="f32"?new Float32Array(t.slice(h.off,h.off+4*B)):h.kind==="f16"?rA(new Uint16Array(t,h.off,B)):dA(t,h.off,B/o,o),Q=this.alloc(B);this.f32().set(a,Q>>2),this.W[l]={p:Q,r:B/o,c:o}}const s=A.layout["pretrained_emb.weight"],[i,I]=s.shape,n=i*I;this.pre={q:new Int8Array(t,s.off,n),sc:gA(t,s.off,i,I),dim:I};const r=l=>new Map(l.map((h,B)=>[h,B]));this.ids={char:r(A.charlm??A.vocab.char),word:r(A.vocab.word),pre:r(A.pretrain)}}f32(){return new Float32Array(this.k.memory.buffer)}alloc(A){const t=this.top;this.top=t+4*A+15&-16;const g=this.top-this.k.memory.buffer.byteLength;return g>0&&this.k.memory.grow(Math.ceil(g/65536)),t}put(A){const t=this.alloc(A.length);return this.f32().set(A,t>>2),t}get(A,t){return this.f32().slice(A>>2,(A>>2)+t)}row(A,t){const g=this.W[A];return this.f32().subarray((g.p>>2)+t*g.c,(g.p>>2)+(t+1)*g.c)}mv(A,t,g){const s=this.W[A],i=this.alloc(s.r);return this.k.gemv(s.p,t,i,s.r,s.c,g?this.W[g].p:0),i}lstm(A,t,g,s,i,I){const n=this.W[A.replace("#","weight_ih_l0")],r=this.W[A.replace("#","weight_hh_l0")],l=r.c,h=this.alloc(g*l),B=this.alloc(4*l*g+6*l);return this.lastState=B+4*(4*l*g+4*l),this.k.lstm(n.p,r.p,this.W[A.replace("#","bias_ih_l0")].p,this.W[A.replace("#","bias_hh_l0")].p,t,g,n.c,l,s,i,I?1:0,h,B),h}charRep(A){const t=this.charCache.get(A);if(t)return t;const g=this.top,s=[...A],i=this.W["charmodel.char_emb.weight"],I=this.alloc(s.length*i.c);s.forEach((o,a)=>this.f32().set(this.row("charmodel.char_emb.weight",this.ids.char.get(o)??_),(I>>2)+a*i.c));const n=this.W["charmodel.charlstm.lstm.weight_hh_l0"].c,r=this.get(this.lstm("charmodel.charlstm.lstm.#",I,s.length,this.W["charmodel.charlstm_h_init"].p,this.W["charmodel.charlstm_c_init"].p,!1),s.length*n),l=this.row("charmodel.char_attn.weight",0).slice(),h=new Float32Array(n);for(let o=0;o<s.length;o++){let a=0;for(let C=0;C<n;C++)a+=l[C]*r[o*n+C];const Q=1/(1+Math.exp(-a));for(let C=0;C<n;C++)h[C]+=Q*r[o*n+C]}const B=this.get(this.mv("trans_char.weight",this.put(h)),this.W["trans_char.weight"].r);return this.top=g,this.charCache.set(A,B),B}charlmReps(A){let t=new Float32Array(0);const g=(r,l,h=!1)=>{const B=[`
+`],o=[];for(const w of l)B.push(...w," "),o.push(B.length-1);const a=this.W[r+".emb"],Q=this.W[r+".weight_hh_l0"].c,C=this.alloc(B.length*a.c);B.forEach((w,u)=>this.f32().set(this.row(r+".emb",this.ids.char.get(w)??_),(C>>2)+u*a.c));const f=this.lstm(r+".#",C,B.length,this.W[r+".h0"].p,this.W[r+".c0"].p,!1);return h&&(t=this.get(this.lastState,2*Q)),o.map(w=>this.get(f+4*w*Q,Q))},s=this.top,i=g("charlm_f",A),I=g("charlm_b",A.map(r=>[...r].reverse().join("")).reverse(),!0).reverse();this.top=s;const n=A.map((r,l)=>{const h=new Float32Array(i[l].length+I[l].length);return h.set(i[l]),h.set(I[l],i[l].length),h});return this.lastCharlm={key:A.join(""),reps:n,bwState:t},n}parserCharlm(A){const t=this.lastCharlm;if(!t||t.key!==A.join(""))return this.charlmReps([`
+`,...A]);const g=this.top,s=(B,o,a,Q,C)=>{const f=this.W[B+".emb"],w=this.W[B+".weight_hh_l0"].c,u=this.alloc(o.length*f.c);o.forEach((M,E)=>this.f32().set(this.row(B+".emb",this.ids.char.get(M)??_),(u>>2)+E*f.c));const N=this.lstm(B+".#",u,o.length,Q,C,!1);return a.map(M=>this.get(N+4*M*w,w))},i=[`
+`,`
+`," "],I=[2];for(const B of A)i.push(...B," "),I.push(i.length-1);const n=s("charlm_f",i,I,this.W["charlm_f.h0"].p,this.W["charlm_f.c0"].p),r=this.put(t.bwState),l=t.bwState.length/2,h=s("charlm_b",[`
+`," "],[1],r,r+4*l)[0];return this.top=g,n.map((B,o)=>{const a=o?t.reps[o-1].subarray(B.length):h,Q=new Float32Array(B.length+a.length);return Q.set(B),Q.set(a,B.length),Q})}tag(A){const t=A.length;if(!t)return[];const g=this.meta.charlm?this.charlmReps(A):A.map(E=>this.charRep(E)),s=this.top,i=this.W["word_emb.weight"],{q:I,sc:n,dim:r}=this.pre,l=i.c+this.W["trans_pretrained.weight"].r+g[0].length;let h=this.alloc(t*l);A.forEach((E,S)=>{const D=this.ids.pre.get(E.toLowerCase())??_,y=new Float32Array(r);for(let J=0;J<r;J++)y[J]=I[D*r+J]*n[D];const b=this.get(this.mv("trans_pretrained.weight",this.put(y)),this.W["trans_pretrained.weight"].r),k=this.f32(),U=(h>>2)+S*l;k.set(this.row("word_emb.weight",this.ids.word.get(E.toLowerCase())??_),U),k.set(b,U+i.c),k.set(g[S],U+i.c+b.length)});let B=l;const o=this.W.taggerlstm_h_init.c,a=this.W.taggerlstm_h_init.p,Q=this.W.taggerlstm_c_init.p;for(let E=0;E<2;E++){const S=`taggerlstm.lstm.${E}.lstm.`,D=this.lstm(S+"#",h,t,a+4*(E*2)*o,Q+4*(E*2)*o,!1),y=this.lstm(S+"#_reverse",h,t,a+4*(E*2+1)*o,Q+4*(E*2+1)*o,!0),b=this.alloc(t*2*o);for(let k=0;k<t;k++){const U=h+4*k*B,J=this.mv(`taggerlstm.gate.${E}.weight`,U,`taggerlstm.gate.${E}.bias`),AA=this.mv(`taggerlstm.highway.${E}.weight`,U,`taggerlstm.highway.${E}.bias`),Y=this.f32(),sA=(b>>2)+k*2*o,L=(D>>2)+k*o,tA=(y>>2)+k*o,Z=J>>2,eA=AA>>2;for(let T=0;T<2*o;T++)Y[sA+T]=(T<o?Y[L+T]:Y[tA+T-o])+1/(1+Math.exp(-Y[Z+T]))*Math.tanh(Y[eA+T])}h=b,B=2*o}const C=this.meta.vocab,f=(E,S)=>{const D=this.f32(),y=E>>2;let b=0;for(let k=1;k<S;k++)D[y+k]>D[y+b]&&(b=k);return b},w=(E,S)=>{const D=this.f32(),y=E>>2;for(let b=0;b<S;b++)D[y+b]<0&&(D[y+b]=0);return D[y+S]=1,E},u=(E,S,D)=>{const y=this.W[E+".byupos"],b=this.W[E+".W_bilin.bias"],k=b.c,U=y.c,J=this.alloc(k);return this.k.gemv(y.p+4*S*k*U,D,J,k,U,b.p),f(J,k)},N=(E,S)=>{const D=this.W[E+".weight"],y=this.alloc(D.r+1);return this.k.gemv(D.p,S,y,D.r,D.c,this.W[E+".bias"].p),w(y,D.r)},M=A.map((E,S)=>{const D=h+4*S*B,y=N("upos_hid",D),b=f(this.mv("upos_clf.weight",y,"upos_clf.bias"),this.W["upos_clf.weight"].r),k=u("tag_clf.xpos",b,N("tag_hid.xpos",D)),U=N("tag_hid.feats",D),J=C.feats.map(([Y,sA],L)=>{const tA=u(`tag_clf.feats.${L}`,b,U);return tA>3?`${Y}=${sA[tA]}`:""}).filter(Boolean).join("|"),AA=C.upos[b];return{text:E,upos:AA,xpos:C.xpos[k],feats:J,lemma:this.lemma(E,AA,J)}});return this.top=s,M}get hasParser(){return!!this.P}attachParser(A,t){for(const[s,i]of Object.entries(A.layout)){const I=i.shape.reduce((l,h)=>l*h,1),n=i.shape[i.shape.length-1],r=I/n;if(i.kind==="i8"){const l=this.alloc(Math.ceil(I/4));new Int8Array(this.k.memory.buffer,l,I).set(new Int8Array(t,i.off,I));const h=this.put(gA(t,i.off,r,n));this.W8[s]={p:l,s:h,r,c:n}}else{const l=i.kind==="f32"?new Float32Array(t.slice(i.off,i.off+4*I)):rA(new Uint16Array(t.slice(i.off,i.off+2*I))),h=this.put(l);this.W[s]={p:h,r,c:n}}}const g=s=>new Map(s.map((i,I)=>[i,I]));this.P={meta:A,word:g(A.vocab.word),lemma:g(A.vocab.lemma),upos:g(A.vocab.upos),xpos:g(A.vocab.xpos)}}mvAny(A,t,g,s){const i=this.W8[A];return i?(s??(s=this.alloc(i.r)),this.k.gemv8(i.p,i.s,t,s,i.r,i.c,g?this.W[g].p:0),s):this.mv(A,t,g)}rows(A){return(this.W8[A]??this.W[A]).r}parse(A){const t=this.P;if(!t||!A.length)return[];const g=A.length,s=g+1,i=3,I=this.parserCharlm(A.map(c=>c.text)),n=this.top,{q:r,sc:l,dim:h}=this.pre,B="dp.trans_pretrained.weight",o=this.rows(B),a=this.W["dp.word_emb.weight"].c,Q=this.W["dp.upos_emb.weight"].c,C=o+2*a+2*Q+I[0].length;let f=this.alloc(s*C);for(let c=0;c<s;c++){const d=c?A[c-1]:null,R=d?this.ids.pre.get(d.text.toLowerCase())??_:i,m=new Float32Array(h);for(let O=0;O<h;O++)m[O]=r[R*h+O]*l[R];const F=this.get(this.mvAny(B,this.put(m)),o),p=d?t.word.get(d.text.toLowerCase())??_:i,q=d?t.lemma.get((d.lemma??"").toLowerCase())??_:i,H=d?t.upos.get(d.upos)??_:i,G=d?t.xpos.get(d.xpos)??_:i,P=this.row("dp.upos_emb.weight",H).slice(),W=this.row("dp.xpos_emb.weight",G);for(let O=0;O<Q;O++)P[O]+=W[O];const x=this.f32(),v=(f>>2)+c*C;x.set(F,v),x.set(this.row("dp.word_emb.weight",p),v+o),x.set(this.row("dp.lemma_emb.weight",q),v+o+a),x.set(P,v+o+2*a),x.set(P,v+o+2*a+Q),x.set(I[c],v+o+2*a+2*Q)}let w=C;const u=this.W["dp.parserlstm_h_init"].c,N=this.W["dp.parserlstm_h_init"].p,M=this.W["dp.parserlstm_c_init"].p,E=(c,d,R,m)=>{const F=this.W8[c+"weight_ih_l0"+(m?"_reverse":"")],p=this.W8[c+"weight_hh_l0"+(m?"_reverse":"")],q=this.alloc(s*u),H=this.alloc(4*u*s+6*u);return this.k.lstm8(F.p,F.s,p.p,p.s,this.W[c+"bias_ih_l0"+(m?"_reverse":"")].p,f,s,F.c,u,d,R,m?1:0,q,H),q};for(let c=0;c<3;c++){const d=`dp.parserlstm.lstm.${c}.lstm.`,R=E(d,N+4*(c*2)*u,M+4*(c*2)*u,!1),m=E(d,N+4*(c*2+1)*u,M+4*(c*2+1)*u,!0),F=this.alloc(s*2*u);for(let p=0;p<s;p++){const q=f+4*p*w,H=this.mvAny(`dp.parserlstm.gate.${c}.weight`,q,`dp.parserlstm.gate.${c}.bias`),G=this.mvAny(`dp.parserlstm.highway.${c}.weight`,q,`dp.parserlstm.highway.${c}.bias`),P=this.f32(),W=(F>>2)+p*2*u,x=(R>>2)+p*u,v=(m>>2)+p*u,O=H>>2,xA=G>>2;for(let $=0;$<2*u;$++)P[W+$]=($<u?P[x+$]:P[v+$-u])+1/(1+Math.exp(-P[O+$]))*Math.tanh(P[xA+$])}f=F,w=2*u}const S=c=>{const d=this.rows(c+".weight"),R=this.alloc(s*(d+1));for(let m=0;m<s;m++){const F=R+4*m*(d+1);this.mvAny(c+".weight",f+4*m*w,c+".bias",F);const p=this.f32(),q=F>>2;for(let H=0;H<d;H++)p[q+H]<0&&(p[q+H]=0);p[q+d]=1}return{p:R,K:d+1}},D=c=>{const d=S(`dp.${c}.W1`),R=S(`dp.${c}.W2`),m=d.K,F=this.f32()[this.W[`dp.${c}.scorer.W_bilin.bias`].p>>2],p=this.get(R.p,s*m),q=[];for(let H=0;H<s;H++){const G=this.get(this.mvAny(`dp.${c}.scorer.W_bilin.weight`,d.p+4*H*m),m),P=new Float64Array(s);for(let W=0;W<s;W++){let x=F;for(let v=0;v<m;v++)x+=G[v]*p[W*m+v];P[W]=x}q.push(P)}return q},y=D("unlabeled"),b=D("linearization"),k=D("distance"),U=c=>c>=0?-Math.log1p(Math.exp(-c)):c-Math.log1p(Math.exp(c)),J=c=>c>20?c:Math.log1p(Math.exp(c)),AA=y.map((c,d)=>{for(let p=0;p<s;p++){if(d===p){c[p]=-1/0;continue}const q=p-d,H=1+J(k[d][p]);c[p]+=U(b[d][p]*Math.sign(q))-Math.log((Math.abs(q)-H)**2/2+1)}let R=-1/0;for(const p of c)p>R&&(R=p);let m=0;for(const p of c)m+=Math.exp(p-R);const F=R+Math.log(m);for(let p=0;p<s;p++)c[p]-=F;return c}),Y=S("dp.deprel.W1"),sA=S("dp.deprel.W2"),L=Y.K,tA=this.get(sA.p,s*L),Z=this.W8["dp.deprel.scorer.W_bilin.weight"],eA=Z.r/L,T=this.get(this.W["dp.deprel.scorer.W_bilin.bias"].p,eA),QA=new Map,cA=new Map,UA=c=>{let d=QA.get(c);if(!d){const R=this.alloc(Z.r);this.k.gemv8(Z.p,Z.s,Y.p+4*c*L,R,Z.r,L,0),d=this.get(R,Z.r),QA.set(c,d)}return d},WA=(c,d)=>{const R=c*s+d;let m=cA.get(R);if(m)return m;const F=UA(c);m=new Float64Array(eA);for(let G=0;G<eA;G++){let P=T[G];for(let W=0;W<L;W++)P+=F[G*L+W]*tA[d*L+W];m[G]=P}let p=-1/0;for(const G of m)G>p&&(p=G);let q=0;for(const G of m)q+=Math.exp(G-p);const H=p+Math.log(q);for(let G=0;G<eA;G++)m[G]-=H;return cA.set(R,m),m},CA=t.meta.vocab.deprel.slice(4),{heads:vA,labels:LA}=pA(AA,WA,CA);return this.top=n,vA.map((c,d)=>({head:c,deprel:CA[LA[d]]}))}lemma(A,t,g=""){var i,I;const s=this.meta.lemma;return((i=s[t])==null?void 0:i[A])??((I=s["*"])==null?void 0:I[A])??wA(A,t,g)}}function wA(e,A,t=""){const g=A==="PROPN"?e:e.toLowerCase();if(A==="NOUN"&&/Number=Plur/.test(t)&&g.length>3&&/s$/.test(g)&&!/ss$/.test(g))return/ies$/.test(g)?g.slice(0,-3)+"y":/(sh|ch|x|z|ss)es$/.test(g)?g.slice(0,-2):g.slice(0,-1);if(A==="VERB"&&g.length>4){const s=/ed$/.test(g)&&/Tense=Past|VerbForm=Part/.test(t)?g.slice(0,-2):/ing$/.test(g)&&/VerbForm=(Ger|Part)/.test(t)?g.slice(0,-3):null;if(s&&s.length>1)return/([b-df-hj-np-tv-z])\1$/.test(s)&&!/(ss|ll|ff|zz)$/.test(s)?s.slice(0,-1):/[b-df-hj-np-tv-z]l$|[^aeiou][aeiou][tvzcg]$|[aeiou]s$/.test(s)?s+"e":s}return g}const DA=`abide: abode, abode
+arise: arose, arisen
+awake: awoke, awoken
+be: was, were, been
+bear: bore, borne
+beat: beat, beaten
+become: became, become
+befall: befell, befallen
+begin: began, begun
+beget: begot, begotten
+behold: beheld, beholden
+bend: bent, bent
+bereave: bereft, bereft
+beseek: besought, besought
+bet: bet, bet
+betake: betook, betaken
+bid: bid, bid
+bade: bidden, bidden
+bind: bound, bound
+bite: bit, bitten
+bleed: bled, bled
+blow: blew, blown
+break: broke, broken
+breed: bred, bred
+bring: brought, brought
+build: built, built
+burn: burnt
+burst: burst, burst
+buy: bought, bought
+cast: cast, cast
+catch: caught, caught
+choose: chose, chosen
+clad: clad, clad
+cleave: cleft, cloven
+cling: clung, clung
+come: came, come
+cost: cost, cost
+creep: crept, crept
+cut: cut, cut
+deal: dealt, dealt
+dig: dug, dug
+dive: dove, dived
+do: did, done
+draw: drew, drawn
+dream: dreamt, dreamt
+drink: drank, drunk
+drive: drove, driven
+dwell: dwelt, dwelt
+eat: ate, eaten
+fall: fell, fallen
+feed: fed, fed
+feel: felt, felt
+fight: fought, fought
+find: found, found
+fit: fit, fit
+flee: fled, fled
+fling: flung, flung
+fly: flew, flown
+forbid: forbade, forbidden
+forecast: forecast, forecast
+forget: forgot, forgotten
+forgo: forewent, foregone
+foresee: foresaw, foreseen
+foretell: foretold, foretold
+forgive: forgave, forgiven
+forsake: forsook, forsaken
+forswear: forswore, forsworn
+freeze: froze, frozen
+get: got, gotten
+gild: gilt
+give: gave, given
+go: went, gone
+grind: ground, ground
+grow: grew, grown
+hang: hung, hung
+have: had, had
+hear: heard, heard
+hew:  hewn
+hide: hid, hidden
+hit: hit, hit
+hold: held, held
+hurt: hurt, hurt
+inlay: inlaid, inlaid
+inset: inset, inset
+input: input, input
+interlay: interlaid, interlaid
+interweave: interwoven
+keep: kept, kept
+kneel: knelt, knelt
+knit: knit, knit
+know: knew, known
+lay: laid, laid
+lead: led, led
+leap: leapt, leapt
+led: led, led
+leave: left, left
+lend: lent, lent
+let: let, let
+lie: lay, lain
+lose: lost, lost
+make: made, made
+mean: meant, meant
+meet: met, met
+misspeak: misspoke, mispoken
+mistake: mistook, mistaken
+offset: offset, offset
+overdo: overdid, overdone
+outbid: outbid, outbid
+pay: paid, paid
+partake: partook, partaken
+plead: pled, pled
+prepay: prepaid, prepaid
+prove: proven
+put: put, put
+quit: quit, quit
+recast: recast, recast
+redo: redid, redone
+remake: remade, remade
+reset: reset, reset
+read: read, read
+rend: rent, rent
+rid: rid, ridden
+ride: rode, ridden
+ring: rang, rung
+rise: rose, risen
+run: ran, run
+say: said, said
+seek: sought, sought
+see: saw, seen
+sell: sold, sold
+send: sent, sent
+set: set, set 
+sew: sewn
+shake: shook, shaken
+shave: shaven
+shed: shed, shed
+shine: shone, shone
+shoot: shot, shot
+show: shown
+shrink: shrank, shrunk
+shut: shut, shut
+sing: sang, sung
+sink: sank, sunk
+sit: sat, sat
+slay: slew, slain
+sleep: slept, slept
+slide: slid, slid
+slink: slunk, slunk
+slit: slit, slit
+smite: smote, smitten
+sneak: snuck, snuck
+speak: spoke, spoken
+speed: sped, sped
+spend: spent, spent
+spin: spun, spun
+spit: spit, spit
+split: split, split
+spread:  spread, spread
+spring: sprang, sprung
+stand: stood, stood
+steal: stole, stolen
+stick: stuck, stuck
+sting: stung, stung
+stink: stank, stunk
+strew: strewn
+strike: struck, struck
+string: strung, strung
+strive: strove, striven
+swear: swore, sworn
+sweep: swept, swept
+swell: swollen
+swim: swam, swum
+swing: swung, swung
+take: took, taken
+teach: taught, taught
+tear: tore, torn
+tell: told, told
+think: thought, thought
+throw: threw, thrown
+thrust: thrust, thrust
+tread: trod, trod
+unbend: unbended, unbent
+underlie: underlay, underlain
+undergo: underwent, undergone
+understand: understood, understood
+upset: upset, upset
+wake: woke, woken
+waylay: waylaid, waylaid
+wear: wore, worn
+weave:  wove, woven
+wed: wed, wed
+weep: wept, wept
+wet: wet, wet
+win: won, won
+wind: wound, wound
+withdraw: withdrew, withdrawn
+withhold: withheld, withheld
+withstand: withstood, withstood
+wring: wrung, wrung
+write: wrote, written
+wreak: wrought, wrough`;function mA(e){const A=e.toLowerCase();if(A==="cannot")return[e.slice(0,3),e.slice(3)];if(!e.includes("'")||/^o'/i.test(e))return[e];const t=A.lastIndexOf("n't");if(t>0&&t===A.length-3)return[e.slice(0,t),e.slice(t)];const g=e.lastIndexOf("'");return g<=0?[e]:g===e.length-1?[e.slice(0,g),"'"]:[e.slice(0,g),e.slice(g)]}const SA=e=>Object.fromEntries((e.feats||"").split("|").filter(Boolean).map(A=>A.split("="))),z=(...e)=>e.filter(A=>A!=="").map(A=>A.replace(/,/g,""));function kA(e){let A=e.lemma;return(A==='"'||!A)&&(A=e.text),A.includes("<SOS>")&&(A=e.text),A=A.replace(/\$/g,"").replace(/\./g,""),A&&A[0]==="-"&&(A=A.slice(1)),A&&A[A.length-1]==="-"&&(A=A.slice(0,-1)),A=A.replace(/--/g,"-").replace(/--/g,"-").replace(/<unk>/g,"").replace(/,/g,"").replace(/'/g,"").replace(/~/g,"").replace(/\/100/g,"").replace(/\/r/g,"").replace(/[()]/g,""),A.includes("|")&&(A=A.split("|")[0].trim()),A=A.replace(/_/g,"").replace(/\+/g,"").replace(/-/g,"–"),A.includes("“")&&(A=e.text),A=A.replace(/@\w$/,"").trim(),[e.upos.toLowerCase(),A]}let aA=null;const bA=(e,A)=>(aA??(aA=new Map(DA.trim().split(`
+`).filter(t=>t.includes(":")).map(t=>{const[g,s]=t.split(":");return[g.trim(),s.split(",").map(i=>i.trim())]}))),(aA.get(e.toLowerCase())??[]).includes(A.toLowerCase()));function RA(e){if(e.text==="„")return["cm","end",[]];if([".","!","?",",","$,"].includes(e.lemma))return e.lemma===","||e.lemma==="$,"?["cm","cm",[]]:null;const A=SA(e),[t,g]=kA(e);switch(e.upos){case"PRON":{let s=A.Person??"1";s==="0"&&(s="4");const i=A.Reflex==="Yes"?"reflx":A.Reflex??"",I=["that","who"].includes(e.text)?"":(A.Number??"S").slice(0,1)+s;return[t,g,z(A.PronType??"Int",A.Case??"",i,I)]}case"DET":{let s=(A.Gender??"").replace(/,/g,"");["ComNeut","Com",""].includes(s)&&(s="");const i=(A["Number[psor]"]??"").slice(0,1)+(A["Person[psor]"]??"");return[t,g,[...s?[s]:[],...z(A.Definite??"Def"),...z(A.PronType??"",A.Number??"",i)]]}case"ADJ":{let s=A.Person??"1";s==="0"&&(s="4");const i=(A.Degree??"Pos")==="Pos"?"":A.Degree;return[t,g,z(i,(A.Case??"").replace(/,/g,""),(A.Number??"S").slice(0,1)+s)]}case"NOUN":case"PROPN":{let s=(A.Gender??"ComNeut").replace(/,/g,"");["ComNeut","Com"].includes(s)&&(s="");const i=(A.Number??"Sing")==="Sing"?"":A.Number;let I=(A.Case??"").replace(/,/g,"");(e.deprel!==void 0?e.deprel==="obj":e.acc)&&!I.trim()&&(I="Acc");const n=e.text.endsWith("ing")?"Ger":"";return[e.upos==="PROPN"?"propn":t,g,[...s?[s]:[],...i?[i]:[],...z(I,A.PronType??""),...n?[n]:[]]]}case"AUX":case"VERB":{const s=(A.VerbForm??"Inf").replace(/,/g,"");let i=A.Person??"";i==="0"&&(i="4");const I=A.Number??"Sing",n=A.Tense??"";e.upos==="VERB"&&s==="Fin"&&n==="Pres"&&I==="Sing"&&i==="3"&&e.text.toLowerCase()===e.lemma.toLowerCase()&&(i="");const r=n==="Past"&&bA(e.lemma,e.text)?"Irr":"";return[t,g,z(s,A.Aspect??"",A.Mood??"",n,A.Polarity??"",A.Polite??"","","",I.slice(0,1)+i,r)]}case"PUNCT":case"SYM":return null;default:return[t,g,[]]}}const yA=new Set(["give","show","tell","bring","buy","send","hand","read","get","pass","teach","throw","make","find","cost","owe","lend","offer","pour","cook","build","save"]),qA=new Set(["day","today","tonight","yesterday","tomorrow","night","morning","week","year","time","way","home"]);function GA(e){var t,g,s,i,I;const A=n=>!!n&&n.upos==="PRON"&&/Poss=Yes/.test(n.feats);for(let n=0;n<e.length;n++){if(e[n].upos!=="VERB"||e[n].lemma==="be")continue;let r=n+1;for(yA.has(e[n].lemma)&&((t=e[r])==null?void 0:t.upos)==="PRON"&&!A(e[r])&&["DET","ADJ","NUM","NOUN"].includes(((g=e[r+1])==null?void 0:g.upos)??"")&&r++;r<e.length&&(["DET","ADJ","NUM"].includes(e[r].upos)||A(e[r]));)r++;const l=e[r];if(!l||l.upos!=="NOUN"&&l.upos!=="PROPN")continue;const h=B=>!!B&&B.upos===l.upos;for(;h(e[r+1])||((s=e[r+1])==null?void 0:s.upos)==="PART"&&e[r+1].text.startsWith("'")&&((i=e[r+2])==null?void 0:i.upos)==="NOUN";)r+=e[r+1].upos==="PART"?2:1;e[r].upos==="NOUN"&&qA.has(e[r].lemma.toLowerCase())&&r===n+1+(((I=e[n+1])==null?void 0:I.upos)==="DET"?1:0)&&!["have","take","spend","need","want","like"].includes(e[n].lemma)||(e[r].acc=!0)}}const HA=e=>`${e[0]}|${e[1]}${e[2].map(A=>"-"+A).join("")}`;function hA(e){return e.map(A=>/@s\b/.test(A)?["xbxxx"]:A===","||A==="„"?[A]:mA(A.replace(/@[\w:]+$/,"")))}function FA(e,A,t=e.hasParser){const g=e.tag(hA(A).flat());return PA(A,g,t?e.parse(g):void 0)}function NA(e,A){if(!A||e.some(o=>/VerbForm=Fin/.test(o.feats)))return;const t=e.map((o,a)=>[o,a]).filter(([o])=>o.upos==="PART"&&o.lemma==="'s"&&o.deprel==="case"),g=e.map((o,a)=>[o,a]).filter(([o])=>o.upos==="NOUN"&&o.text.length>=4&&o.text.toLowerCase().endsWith("ing"));if(t.length!==1||g.length!==1)return;const[s,i]=t[0],[I,n]=g[0],r=e[(s.head??0)-1];if(!r||!["NOUN","PROPN"].includes(r.upos)||r.deprel!=="nmod:poss")return;const l=e.filter(o=>o.head===0&&o.deprel==="root");if(l.length!==1)return;const h=e.indexOf(l[0])+1,B=n+1;e.forEach((o,a)=>{const Q=a+1;a===i?Object.assign(o,{lemma:"be",upos:"AUX",feats:"Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin",head:B,deprel:"aux"}):o===r?Object.assign(o,{head:B,deprel:"nsubj"}):a===n?Object.assign(o,{upos:"VERB",feats:"Tense=Pres|VerbForm=Part",head:0,deprel:"root"}):Q===h&&h!==B?Object.assign(o,{head:B,deprel:"obj"}):h!==B&&o.head===h&&["cc","punct","discourse","mark"].includes(o.deprel??"")&&(o.head=B)})}function PA(e,A,t){const g=hA(e);t?(A.forEach((o,a)=>{o.head=t[a].head,o.deprel=t[a].deprel}),NA(A,g.some(o=>o.length>1))):GA(A);const s=[],i=[],I=new Map;let n=0,r=0;A.forEach((o,a)=>{const Q=o.text==="xbxxx"?["L2","xxx",[]]:RA(o);if(s.push(Q),!Q){n++,i.push(r);return}const C=a+1-n;if(i.push(C),t){const f=(o.deprel??"").toUpperCase().replace(/:/g,"-").replace(/[<>]/g,"");I.set(a,[o.head??0,f]),f==="ROOT"&&(r=C)}});const l=[],h=[];let B=0;return g.forEach((o,a)=>{const Q=[];for(let C=B;C<B+o.length;C++){const f=s[C];if(f&&(Q.push(HA(f)),t)){const[w,u]=I.get(C),N=A[C].text==="xbxxx"&&w!==0?"FLAT":u,M=w===0||N==="ROOT"?0:i[w-1];h.push(`${i[C]}|${M}|${N}`)}}B+=o.length,Q.length&&l.push(Q.join("~"))}),t&&l.length&&h.push(`${A.length+1-n}|${r}|PUNCT`),{items:l,gra:t&&l.length?h:null}}const JA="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";let iA=null,oA=null;const lA=e=>Uint8Array.from(atob(e),A=>A.charCodeAt(0));async function BA(e,A,t,g,s){const i=await(await fetch(new URL(`stanza/${A}`,e))).json(),I=new Uint8Array(i.bytes);let n=0;for(let r=0;r<i.chunks;r++){s(`Downloading the ${g}, part ${r+1} of ${i.chunks} (only the first time)…`);const l=await fetch(new URL(`stanza/${t}${r}.txt`,e));if(!l.ok)throw new Error(`Could not load the ${g} (${l.status})`);const h=lA((await l.text()).trim());I.set(h,n),n+=h.length}return[i,I.buffer]}async function MA(e,A){const[t,g]=await BA(e,"meta.json","w","tagger",A);A("Starting the tagger…");const{instance:s}=await WebAssembly.instantiate(lA(JA),{});return new uA(t,g,s)}self.onmessage=async e=>{const{id:A,base:t,utts:g,full:s}=e.data,i=I=>self.postMessage({id:A,type:"progress",msg:I});try{iA??(iA=MA(t,i));const I=await iA;if(s){oA??(oA=BA(t,"parse.json","p","parser",i).then(([l,h])=>{i("Starting the parser…"),I.attachParser(l,h)}));try{await oA}catch(l){throw oA=null,l}}const n=[];let r=0;for(let l=0;l<g.length;l++)n.push(g[l].length?FA(I,g[l],!!s):{items:[],gra:null}),Date.now()-r>250&&(r=Date.now(),i(`${s?"Tagging and parsing":"Tagging"} utterance ${l+1} of ${g.length}…`));self.postMessage({id:A,type:"done",res:n})}catch(I){s||(iA=null),self.postMessage({id:A,type:"error",error:String((I==null?void 0:I.message)??I)})}}})();

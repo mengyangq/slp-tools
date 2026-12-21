@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
-  <script type="module" crossorigin src="./assets/index-BDGKjP_K.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-hisYkzJb.css">
+  <script type="module" crossorigin src="./assets/index-Ce7X9WEK.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dw1oeEaP.css">
 </head>
 <body>
 <header><div class="wrap">
@@ -117,7 +117,11 @@ Kid: &lt;I can&gt; [/] I can get it.</textarea>
       <p>MLU in morphemes, Brown's morphemes, word classes and VOCD all read the %mor tier, which says what each word is and which morphemes it has. Sample Lab can add it on this computer. Nothing is uploaded.</p>
       <div id="tagChoice">
         <label class="radio"><input type="radio" name="tagger" value="mor" checked><span><b>CLAN MOR</b> (recommended)<br><span class="note">The same MOR, POST and POSTMORTEM steps as CLAN, with the TalkBank English grammar. Classic %mor, about a second.</span></span></label>
-        <label class="radio"><input type="radio" name="tagger" value="ud" id="udRadio"><span><b>Stanza, as in Batchalign</b><br><span class="note" id="udNote">UD-style %mor, the format TalkBank&#8217;s newer Batchalign writes. Matched real Batchalign on 98.5% of entries in our checks. A 28 MB download the first time; a few seconds per hundred lines. <a href="#about/ud">More</a></span></span></label>
+        <label class="radio"><input type="radio" name="tagger" value="ud" id="udRadio"><span><b>Stanza, as in Batchalign</b><br><span class="note" id="udNote">UD-style %mor, the format TalkBank&#8217;s newer Batchalign writes. <a href="#about/ud">More</a></span></span></label>
+        <div class="udmodes" id="udModes">
+            <label><input type="radio" name="udmode" value="quick" checked><span><b>Quick</b>: %mor only. A 28 MB download the first time, then a few seconds per hundred lines. Matched real Batchalign on 98.7% of %mor entries.</span></label>
+            <label><input type="radio" name="udmode" value="full"><span><b>Full Batchalign</b>: also runs Stanza&#8217;s sentence parser, which adds the %gra tier and marks objects (-Acc) as Batchalign does. Another 37 MB, and about twice as long. Matched real Batchalign on 99.4% of %mor and 99.2% of %gra entries.</span></label>
+        </div>
       </div>
       <div class="btns"><button class="btn p" id="tagGo">Add %mor</button><span class="note" id="tagMsg"></span></div>
       <div id="tagNotEng" hidden><p>Automatic %mor is available for English only. For this language, run MOR in CLAN and open the tagged file, or go on with word measures only (MLU in words, different words).</p>
@@ -208,7 +212,8 @@ Kid: &lt;I can&gt; [/] I can get it.</textarea>
     <p>Skim the %mor lines before you trust the numbers. On 60 CHILDES English transcripts (61,699 words), Sample Lab's %mor matched the published %mor for 99.8% of words; most differences were <i>be</i> tagged as copula instead of auxiliary or the other way round. The %gra lines were identical to native CLAN's MEGRASP on the same files, and identical to the published %gra wherever the %mor matched (70,003 entries). After you edit %mor in the review step, %gra is redone to match. Only English is supported; for other languages, run MOR in CLAN and open the tagged file.</p>
     <h4 id="a-ud">The other option: Stanza, as in Batchalign</h4>
     <p>TalkBank's newer tool, <a href="https://github.com/TalkBank/batchalign2" target="_blank" rel="noopener">Batchalign</a>, tags transcripts with Stanford's neural tagger <a href="https://stanfordnlp.github.io/stanza/" target="_blank" rel="noopener">Stanza</a> and writes a different style of %mor, using Universal Dependencies tags: <code>noun|dog-Plur</code> where MOR writes <code>n|dog-PL</code>. Sample Lab can add that style too. It runs the same Stanza English models Batchalign uses (part of speech with its character language model, and the lemma dictionary), rewritten to run in the browser, and writes each word the way Batchalign does.</p>
-    <p>We checked it against real Batchalign (0.10.16) on 43 CHILDES English transcripts, 10,422 utterances: 98.5% of %mor entries came out identical, and 99.5% had the same part of speech. Most of the rest is <code>-Acc</code> on object nouns, which Batchalign takes from a dependency parser that Sample Lab does not run (so there is no %gra tier either), and rare words such as <i>peekaboo</i> or <i>thankyou</i>. The model is a 28 MB download the first time, and tagging takes a few seconds per hundred lines.</p>
+    <p>There are two ways to run it. <b>Quick</b> runs the tagger only: %mor, no %gra, and <code>-Acc</code> on object nouns comes from a word-order rule. <b>Full Batchalign</b> also runs Stanza&#8217;s dependency parser (the same English model Batchalign uses, rewritten the same way), so the file gets a %gra tier and <code>-Acc</code> comes from the parse, just as in Batchalign. The tagger is a 28 MB download the first time; the parser is another 37 MB and roughly doubles the time (about 20 seconds for a 120-utterance sample on a laptop).</p>
+    <p>We checked both against real Batchalign (0.10.16) on 43 CHILDES English transcripts, 10,422 utterances. Quick: 98.7% of %mor entries identical, 99.6% with the same part of speech. Full: 99.4% of %mor entries and 99.2% of %gra entries identical (99.5% with the same head word). What is left is mostly rare words such as <i>peekaboo</i> or <i>thankyou</i>, and a few close calls in the parse.</p>
     <p>MOR stays the recommended choice: KIDEVAL's age comparisons and most published LSA work use MOR's %mor, and the two styles can give slightly different counts (the farm sample's MLU is 3.62 morphemes with MOR, 3.68 with Stanza).</p>
 
     <h3 id="a-measures">How each measure is counted</h3>
@@ -223,7 +228,7 @@ Kid: &lt;I can&gt; [/] I can get it.</textarea>
     <ul>
       <li><b>CLAN</b> (MOR, POST, POSTMORTEM) © Brian MacWhinney, released under the GNU General Public License v2. Sample Lab runs CLAN’s own source code (the July 2026 release from TalkBank), compiled to WebAssembly with a small patch so it runs in a browser; the build script and patch are kept with Sample Lab’s source.</li>
       <li><b>English MOR grammar</b> from the TalkBank MOR repository.</li>
-      <li><b>Stanza</b> English models (part of speech, character language model, lemma dictionary) © Stanford NLP Group, Apache License 2.0. Qi, Zhang, Zhang, Bolton &amp; Manning (2020), Stanza: A Python natural language processing toolkit for many human languages, <i>ACL System Demonstrations</i>.</li>
+      <li><b>Stanza</b> English models (part of speech, dependency parser, character language model, lemma dictionary) © Stanford NLP Group, Apache License 2.0. Qi, Zhang, Zhang, Bolton &amp; Manning (2020), Stanza: A Python natural language processing toolkit for many human languages, <i>ACL System Demonstrations</i>.</li>
       <li><b>Batchalign</b> %mor rendering rules (ported from its <code>ud</code> module) © TalkBank, BSD 3-Clause.</li>
       <li><b>Age reference</b> values from KIDEVAL's comparison database (SALT toy-play samples).</li>
       <li><b>chat-core</b>, Sample Lab's own CHAT reader and measures, is MIT licensed.</li>

@@ -2,224 +2,160 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%94%8D%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Credits and licensing · SLP Tools</title>
-<meta name="description" content="Licensing and credits for SLP Tools: source code (MIT), original documentation and sample data (CC BY-NC 4.0), and third-party library notices.">
+<title>Credits &amp; licensing · SLP Tools</title>
+<meta name="description" content="Licensing, credits and references for SLP Tools: Sample Lab and the AI for Aphasia Map.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23005BBB'/%3E%3Cpath d='M9 12h14M9 17h9M9 22h12' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{
-  --deep-navy:#08203a; --navy:#0B2D4D; --blue-navy:#16639f; --muted-blue:#2E6F9E;
-  --light-blue:#EAF4FB; --paper:#F6F1E6; --line:#E2D9C5; --surface:#EEF5F5;
-  --white:#FFFFFF; --ink:#1b2a3a; --muted:#5d6675; --amber:#dc9329; --teal:#2f7077; --coral:#c0573f;
-  --shadow:0 12px 30px rgba(20,40,70,.06);
-  --radius:14px; --maxw:820px;
-  --disp:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Cascadia Code","Segoe UI Mono",monospace;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--disp);line-height:1.6;
-  font-size:clamp(15px,14.5px + .2vw,17px);-webkit-font-smoothing:antialiased;
-  min-height:100vh;display:flex;flex-direction:column}
-main{flex:1}
-h1,h2,h3{font-family:var(--disp);color:var(--navy);line-height:1.2;margin:0 0 .4em;font-weight:600}
-a{color:var(--blue-navy)}
-:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
-.container{max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4vw,40px)}
-.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;border-radius:8px;z-index:9}
-
-.site-header{position:relative;overflow:hidden;background:linear-gradient(160deg,#08203a,#0B2D4D 52%,#103a61);
-  color:#eaf1f8;padding:clamp(34px,5vw,60px) 0 clamp(26px,4vw,42px)}
-.site-header::after{content:"";position:absolute;right:-6%;bottom:-20%;width:min(48vw,460px);height:min(48vw,460px);
-  background:radial-gradient(circle at 50% 50%,rgba(122,208,195,.18),transparent 62%);pointer-events:none}
-.site-header .container{position:relative;z-index:1}
-.site-header .eyebrow{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.24em;
-  text-transform:uppercase;color:#7ad0c3;margin:0 0 12px}
-.site-header .eyebrow a{color:#7ad0c3;text-decoration:none}
-.site-header h1{color:#fff;font-size:clamp(1.7rem,1.2rem + 2.2vw,2.4rem);margin:0}
-
-main{padding:clamp(28px,5vw,48px) 0}
-section{margin:0 0 34px}
-h2{font-size:1.35rem;border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:14px}
-h3{font-size:1.02rem;margin:18px 0 6px;color:var(--blue-navy)}
-h3.tool-h{font-size:1.18rem;color:var(--navy);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-h4{font-family:var(--disp);font-size:.95rem;font-weight:600;margin:18px 0 6px;color:var(--blue-navy)}
-p{margin:0 0 12px}
-.lic-card{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--teal);
-  border-radius:12px;padding:16px 20px;box-shadow:var(--shadow);margin-bottom:14px}
-.lic-card h3{margin-top:0}
-.lic-card .tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--muted);display:block;margin-bottom:4px}
-ul{margin:0 0 12px;padding-left:22px}
-li{margin:0 0 8px}
+:root{color-scheme:light dark;
+  --bg:light-dark(#FFFFFF,#0B1220);--foot:light-dark(#F5F8FC,#0F1B2E);--card:light-dark(#FFFFFF,#0D1626);
+  --ink:light-dark(#0F172A,#E5E7EB);--body:light-dark(#374151,#CBD5E1);--muted:light-dark(#64748B,#94A3B8);
+  --line:light-dark(#E5E7EB,#1F2937);--border:light-dark(#E2E8F0,#253246);--tint:light-dark(#EEF4FB,#13213A);
+  --accent:light-dark(#005BBB,#6AA8F0);--accent-hover:light-dark(#003D7E,#9CC6F5);--on-accent:light-dark(#FFFFFF,#0B1220);
+  --head:"Inter Tight",Inter,system-ui,sans-serif;--font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--font);-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1 0 auto;padding:clamp(36px,6vw,64px) 0 clamp(56px,8vw,88px)}
+a{color:var(--accent)}a:hover{color:var(--accent-hover)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--card);padding:8px 12px;z-index:9}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.narrow{max-width:820px}
+h1,h2,h3,h4{font-family:var(--head);letter-spacing:-.02em;color:var(--ink);margin:0}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--head);font-weight:700;font-size:19px}
+.brand svg{width:32px;height:32px;flex:none}
+header nav{display:flex;gap:4px}
+header nav a{color:var(--body);text-decoration:none;font-weight:500;font-size:15px;padding:9px 12px;border-radius:10px}
+header nav a:hover{background:var(--tint);color:var(--ink)}
+header nav a[aria-current]{color:var(--accent);background:var(--tint)}
+h1{font-size:clamp(34px,4.6vw,48px);line-height:1.08;margin-bottom:14px}
+.lead{color:var(--body);font-size:19px;margin:0 0 8px}
+section{margin-top:52px}
+h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:14px}
+h3{font-size:22px;margin:34px 0 10px}
+h4{font-size:17px;margin:24px 0 6px}
+p,li{color:var(--body)}
+ul{padding-left:1.2em}li{margin:4px 0}
 .mono{font-family:var(--mono);font-size:.9em}
-.back{display:inline-block;margin-bottom:18px;font-family:var(--mono);font-size:.8rem;color:var(--muted);text-decoration:none}
-.back:hover{color:var(--navy)}
-table.tl{border-collapse:collapse;width:100%;font-size:.92rem;background:var(--white);border:1px solid var(--line);
-  border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
-table.tl th,table.tl td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-table.tl th{background:var(--surface);color:var(--navy);font-family:var(--mono);font-size:.66rem;
-  letter-spacing:.06em;text-transform:uppercase}
-table.tl tr:last-child td{border-bottom:0}
-table.tl td.lib{font-family:var(--mono);white-space:nowrap}
-
-.site-footer{position:relative;overflow:hidden;background:linear-gradient(160deg,#08203a,#0B2D4D 60%,#103a61);
-  color:#cdd9e6;padding:30px 0 46px;margin-top:auto;font-size:.9rem}
-.site-footer .container{position:relative;z-index:1}
-.site-footer strong{color:#fff}
-.site-footer a{color:#eaf1f8;text-decoration:none}
-.site-footer a:hover{text-decoration:underline}
-.foot-notice{font-size:.82rem;color:#9fb2c6;margin-top:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px}
+.card .tag{display:block;color:var(--accent);font-size:14px;font-weight:600;margin-bottom:6px}
+.card h3{margin:0 0 8px;font-size:20px}
+.card p{margin:0;font-size:15.5px}
+.tool{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:clamp(22px,3vw,34px);margin-top:22px}
+.tool>h3{margin-top:0;font-size:24px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 6px}
+th{text-align:left;color:var(--muted);font-weight:600;font-size:13px;border-bottom:1px solid var(--line);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top;color:var(--body)}
+td:first-child{color:var(--ink);font-weight:500}
+.scroll{overflow-x:auto}
+footer{background:var(--foot);border-top:1px solid var(--line);padding:30px 0 40px;font-size:14px;color:var(--muted)}
+footer p{margin:0 0 6px;color:var(--muted)}footer .first{color:var(--ink);font-weight:500}footer a{color:inherit}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="container">
-    <span class="eyebrow"><a href="./">SLP Tools</a></span>
-    <h1>Credits &amp; licensing</h1>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"/><path d="M9 12h14M9 17h9M9 22h12" stroke="var(--on-accent)" stroke-width="2.4" stroke-linecap="round"/></svg>SLP Tools</a>
+    <nav aria-label="Main">
+      <a href="./#tools">Tools</a>
+      <a href="credits.html" aria-current="page">Credits</a>
+      <a href="https://mengyang.dev">mengyang.dev</a>
+    </nav>
   </div>
 </header>
 
 <main id="main">
-  <div class="container">
-    <a class="back" href="./">&larr; back to SLP Tools</a>
+  <div class="wrap narrow">
+    <h1>Credits &amp; licensing</h1>
+    <p class="lead">What you may reuse, on what terms, and whose work these tools build on.</p>
 
     <section id="licensing">
       <h2>Licensing</h2>
-      <p>These terms cover <b>all of SLP Tools</b>: the site, ChatLens, and any tool added later. The software is
-         separated from the written material, so each can be reused on its own terms. Tool-specific credits
-         (inspirations, libraries, references) follow in the next section.</p>
-
-      <div class="lic-card">
-        <span class="tag">Source code</span>
-        <h3>MIT License</h3>
-        <p>All source code in this project (the tool applications, the <span class="mono">chat-core</span>
-           analysis library, and the site) is licensed under the
-           <a href="https://opensource.org/licenses/MIT">MIT License</a>. You may use, modify, and redistribute it,
-           including commercially, provided the copyright notice is retained. The full text is in the
-           <span class="mono">LICENSE</span> file in the repository.</p>
-      </div>
-
-      <div class="lic-card">
-        <span class="tag">Original documentation &amp; sample data</span>
-        <h3>CC BY-NC 4.0</h3>
-        <p>Except where otherwise noted, original instructional content written for this project (tool
-           documentation such as ChatLens's Methods page, in-app explanations, and the synthetic sample data)
-           &copy; 2026 Mengyang Qiu is licensed under
-           <a href="https://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0
-           International</a>. You may share and adapt it for non-commercial purposes with attribution.</p>
-      </div>
-
-      <div class="lic-card">
-        <span class="tag">Third-party</span>
-        <h3>Libraries and standards</h3>
-        <p>Third-party libraries retain their own licenses; each tool lists the libraries it uses in its credits
-           below. The project is built with <span class="mono">Vite</span> and <span class="mono">TypeScript</span>
-           (both MIT) and tested with <span class="mono">Vitest</span>; these are development dependencies and are
-           not part of the deployed site.</p>
+      <p>These terms cover all of SLP Tools: the site, Sample Lab, the AI for Aphasia Map, and any tool added later. The software is separated from the written material, so each can be reused on its own terms.</p>
+      <div class="cards">
+        <div class="card"><span class="tag">Source code</span><h3>MIT License</h3>
+          <p>The tool applications, the <span class="mono">chat-core</span> analysis library and the site are licensed under the <a href="https://opensource.org/licenses/MIT">MIT License</a>, except the parts named below. The full text is in the <span class="mono">LICENSE</span> file.</p></div>
+        <div class="card"><span class="tag">Documentation &amp; sample data</span><h3>CC BY-NC 4.0</h3>
+          <p>Original instructional content (in-app explanations, About pages, the synthetic sample transcripts) © 2026 Mengyang Qiu, under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</p></div>
+        <div class="card"><span class="tag">Third-party</span><h3>Their own licenses</h3>
+          <p>Programs, models and data from other projects keep their licenses, listed per tool below. In particular, Sample Lab's built-in CLAN tagger is under the GNU GPL v2.</p></div>
       </div>
     </section>
 
     <section>
       <h2>What runs in your browser</h2>
-      <p>SLP Tools is a set of static pages. Everything is computed on your own device; no transcript, file, or
-         result is uploaded to any server. If a tool has any optional exception (such as downloading a language
-         model on request), it is called out in that tool's credits below.</p>
+      <p>SLP Tools is a set of static pages. Everything is computed on your own device; no transcript, file or result is uploaded to any server. The only things fetched are the pages' own files (for Sample Lab, also its tagger models, the first time you use them) and two web fonts.</p>
     </section>
 
     <section id="credits">
       <h2>Credits</h2>
-      <p>Credits are listed per tool.</p>
 
-      <h3 class="tool-h">ChatLens — language sample analysis</h3>
+      <div class="tool" id="sample-lab">
+        <h3>Sample Lab: language sample analysis</h3>
 
-      <h4>Inspiration</h4>
-      <p>ChatLens was inspired by <a href="https://picardy-indexing.ca/quidi/">QuidiVidi</a>
-         (Picardy Indexing), which aims to make CHAT/CLAN transcript analysis approachable for people newer
-         to corpus methods or less comfortable with command-line tools. ChatLens shares that intention and
-         takes a different route: a web app that runs in the browser rather than installed software. It is
-         an independent implementation with no shared code; QuidiVidi is distributed under
-         <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+        <h4>TalkBank and CLAN</h4>
+        <p>Sample Lab builds on the work of <a href="https://talkbank.org/">TalkBank</a> and <a href="https://childes.talkbank.org/">CHILDES</a>, led by Brian MacWhinney at Carnegie Mellon University. The CHAT format, the CLAN programs, the English MOR grammar, KIDEVAL and its comparison database all come from TalkBank. Please cite TalkBank when you use these tools in teaching or research. Sample Lab is not affiliated with or endorsed by TalkBank or Carnegie Mellon University; any error is ours.</p>
 
-      <h4>Bundled libraries</h4>
-      <table class="tl">
-        <thead><tr><th>Library</th><th>Purpose</th><th>License</th></tr></thead>
-        <tbody>
-          <tr><td class="lib">React, React&nbsp;DOM</td><td>User-interface framework</td><td>MIT</td></tr>
-        </tbody>
-      </table>
-      <p>That is the whole list. ChatLens loads nothing at runtime &mdash; no CDN, no models, no fonts &mdash;
-         and contains no tagger or morphology estimator of its own: it reads the annotation a transcript
-         already carries and says so when that annotation is missing. Producing <span class="mono">%mor</span>
-         is CLAN's job, and the Methods page explains how.</p>
+        <h4>Included programs, models and data</h4>
+        <div class="scroll"><table>
+          <thead><tr><th>Component</th><th>What Sample Lab uses it for</th><th>License</th></tr></thead>
+          <tbody>
+            <tr><td>CLAN MOR, POST, POSTMORTEM © Brian MacWhinney</td><td>Adding classic %mor in the browser: CLAN's own source code (July 2026 release), compiled to WebAssembly with a small patch so it runs in a browser</td><td>GNU GPL v2</td></tr>
+            <tr><td>TalkBank English MOR grammar</td><td>The lexicon and rules MOR uses</td><td>From the TalkBank MOR repository</td></tr>
+            <tr><td>Stanza English models © Stanford NLP Group</td><td>The "Stanza, as in Batchalign" option: part-of-speech tagger with its character language models, and the lemma dictionary, rewritten to run in the browser</td><td>Apache 2.0</td></tr>
+            <tr><td>Batchalign © TalkBank</td><td>The rules for writing UD-style %mor, ported from its <span class="mono">ud</span> module</td><td>BSD 3-Clause</td></tr>
+            <tr><td>KIDEVAL comparison database</td><td>Age reference values (SALT toy-play samples)</td><td>TalkBank</td></tr>
+          </tbody>
+        </table></div>
 
-      <h4>Adapted source code</h4>
-      <p>ChatLens's morpheme counting is a direct port of <span class="mono">countMorphs()</span> from
-         <b>CLAN</b> &mdash; <a href="https://github.com/TalkBank/OSX-CLAN">github.com/TalkBank/OSX-CLAN</a>,
-         <span class="mono">src/clan/cutt.cpp</span> &mdash; by Brian MacWhinney and colleagues at Carnegie
-         Mellon University, distributed under the <b>BSD 3-Clause License</b>. This is the single most
-         consequential piece of the application: it is what makes every morpheme number ChatLens reports the
-         same number CLAN reports, rather than an independent approximation. Verified against CLAN 01-May-2026
-         output on both %mor tier generations. Our port lives in
-         <span class="mono">chat-core/src/clan-morphemes.ts</span> and carries the same attribution.</p>
-      <p>ChatLens is not affiliated with or endorsed by TalkBank or Carnegie Mellon University. Any error in
-         the port is ours, not CLAN's; the one place where we deliberately differ from CLAN's shipped
-         behaviour (the <span class="mono">-Irr</span> case comparison) is documented in the app and on the
-         Methods page, with both numbers shown.</p>
+        <h4>Adapted source code</h4>
+        <p>Morpheme counting in <span class="mono">chat-core/src/clan-morphemes.ts</span> is a direct port of <span class="mono">countMorphs()</span> from CLAN (<a href="https://github.com/TalkBank/OSX-CLAN">github.com/TalkBank/OSX-CLAN</a>, <span class="mono">src/clan/cutt.cpp</span>), so every morpheme number Sample Lab reports is the number CLAN reports. It carries the same attribution.</p>
 
-      <h4>References</h4>
-      <ul>
-        <li>MacWhinney, B. (2000). <em>The CHILDES Project: Tools for Analyzing Talk</em>. The CHAT transcription
-            format and the CLAN/MOR and Batchalign tools are the work of the
-            <a href="https://talkbank.org/">TalkBank</a> project and are referenced, not redistributed, here.</li>
-        <li>Brown, R. (1973). <em>A First Language: The Early Stages</em>. Harvard University Press. Source of the 14
-            grammatical morphemes and the morpheme-counting conventions used in ChatLens.</li>
-        <li>Malvern, D., &amp; Richards, B. (1997). A new measure of lexical diversity (the basis of VOCD-D).</li>
-        <li>Liu, H., &amp; MacWhinney, B. (2024). Morphosyntactic analysis for CHILDES.
-            <em>Language Development Research, 4</em>(1), 233&ndash;258.
-            <a href="http://doi.org/10.34842/j97r-n823">http://doi.org/10.34842/j97r-n823</a></li>
-      </ul>
+        <h4>Inspiration</h4>
+        <p>Sample Lab shares the aim of <a href="https://picardy-indexing.ca/quidi/">QuidiVidi</a> (Picardy Indexing): making CHAT/CLAN analysis approachable for people newer to corpus methods or less comfortable with command-line tools. It is an independent implementation with no shared code; QuidiVidi is distributed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 
-      <h4>Sample data</h4>
-      <p>The sample transcript included with ChatLens (<span class="mono">demo-play-session.cha</span>)
-         follows the <a href="https://talkbank.org/">TalkBank</a> CHAT format and is a synthetic example
-         created for teaching; it contains no real participant data.</p>
+        <h4>References</h4>
+        <ul>
+          <li>MacWhinney, B. (2000). <em>The CHILDES Project: Tools for Analyzing Talk</em> (3rd ed.). Lawrence Erlbaum.</li>
+          <li>Brown, R. (1973). <em>A First Language: The Early Stages</em>. Harvard University Press.</li>
+          <li>Malvern, D., &amp; Richards, B. (1997). A new measure of lexical diversity. The basis of VOCD's D.</li>
+          <li>Liu, H., &amp; MacWhinney, B. (2024). Morphosyntactic analysis for CHILDES. <em>Language Development Research, 4</em>(1), 233–258. <a href="http://doi.org/10.34842/j97r-n823">doi.org/10.34842/j97r-n823</a></li>
+          <li>Qi, P., Zhang, Y., Zhang, Y., Bolton, J., &amp; Manning, C. D. (2020). Stanza: A Python natural language processing toolkit for many human languages. <em>Proceedings of ACL: System Demonstrations</em>.</li>
+        </ul>
 
-      <h3 class="tool-h">AI for Aphasia Map — a map of the research</h3>
+        <h4>Sample data</h4>
+        <p>The sample transcripts in Sample Lab follow the TalkBank CHAT format and are synthetic examples made for teaching; they contain no real participant data.</p>
+      </div>
 
-      <h4>Data</h4>
-      <p>The studies, their charted characteristics, the keywords, and the research communities come from the
-         scoping review the map accompanies (Qiu, 2026, <em>American Journal of Speech-Language Pathology</em>;
-         citation on the map's About page). Titles, authors, venues, years, and DOIs are the publisher's records
-         as deposited in <a href="https://www.crossref.org/">Crossref</a>. The one-sentence summaries are
-         <a href="https://www.semanticscholar.org/">Semantic Scholar</a>'s automatically generated TLDRs, shown
-         where one exists and not checked by us. Abstracts are not reproduced. The map is a snapshot as of the
-         review's search date (July 27, 2026).</p>
-
-      <h4>Bundled libraries</h4>
-      <table class="tl">
-        <thead><tr><th>Library</th><th>Purpose</th><th>License</th></tr></thead>
-        <tbody>
-          <tr><td class="lib">Cytoscape.js</td><td>Network drawing and interaction</td><td>MIT</td></tr>
-        </tbody>
-      </table>
-      <p>The map loads two typefaces (Newsreader and Source Sans 3) from Google Fonts at runtime; nothing
-         else is fetched, and nothing you do on the map is sent anywhere. Links to publishers' pages open
-         the DOI resolver.</p>
+      <div class="tool" id="aphasia-map">
+        <h3>AI for Aphasia Map: a map of the research</h3>
+        <h4>Data</h4>
+        <p>The studies, their charted characteristics, the keywords, and the research communities come from the scoping review the map accompanies (Qiu, 2026, <em>American Journal of Speech-Language Pathology</em>; citation on the map's About page). Titles, authors, venues, years, and DOIs are the publisher's records as deposited in <a href="https://www.crossref.org/">Crossref</a>. The one-sentence summaries are <a href="https://www.semanticscholar.org/">Semantic Scholar</a>'s automatically generated TLDRs, shown where one exists and not checked by us. Abstracts are not reproduced. The map is a snapshot as of the review's search date (July 27, 2026).</p>
+        <h4>Bundled libraries</h4>
+        <div class="scroll"><table>
+          <thead><tr><th>Library</th><th>Purpose</th><th>License</th></tr></thead>
+          <tbody><tr><td>Cytoscape.js</td><td>Network drawing and interaction</td><td>MIT</td></tr></tbody>
+        </table></div>
+        <p>The map loads two typefaces (Newsreader and Source Sans 3) from Google Fonts at runtime; nothing else is fetched, and nothing you do on the map is sent anywhere. Links to publishers' pages open the DOI resolver.</p>
+      </div>
     </section>
   </div>
 </main>
 
-<footer class="site-footer">
-  <div class="container">
-    <p class="foot-links"><strong>SLP Tools</strong> &nbsp;&middot;&nbsp; <a href="./">Home</a>
-       &nbsp;&middot;&nbsp; by <a href="https://mengyang.dev">Mengyang Qiu</a></p>
-    <p class="foot-notice">Source code under the <a href="https://opensource.org/licenses/MIT">MIT License</a>.
-       Original documentation and sample data &copy; 2026 Mengyang Qiu under
-       <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Third-party libraries retain their original licenses.</p>
+<footer>
+  <div class="wrap">
+    <p class="first">© 2026 Mengyang Qiu · Designed in collaboration with Claude</p>
+    <p><a href="./">SLP Tools home</a> · <a href="https://mengyang.dev">mengyang.dev</a></p>
   </div>
 </footer>
-
 </body>
 </html>

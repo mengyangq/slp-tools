@@ -2,165 +2,139 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%94%8D%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SLP Tools: free, browser-based tools for speech-language pathology</title>
 <meta name="description" content="Free, browser-based tools for speech-language pathology teaching and clinical training. Everything runs in your browser. No uploads, no accounts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23005BBB'/%3E%3Cpath d='M9 12h14M9 17h9M9 22h12' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{
-  --deep-navy:#08203a; --navy:#0B2D4D; --blue-navy:#16639f; --muted-blue:#2E6F9E;
-  --light-blue:#EAF4FB; --paper:#F6F1E6; --line:#E2D9C5; --surface:#EEF5F5;
-  --white:#FFFFFF; --ink:#1b2a3a; --muted:#5d6675; --amber:#dc9329; --teal:#2f7077; --coral:#c0573f;
-  --shadow:0 12px 30px rgba(20,40,70,.06);
-  --radius:14px; --maxw:1040px;
-  --disp:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Cascadia Code","Segoe UI Mono",monospace;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--disp);line-height:1.6;
-  font-size:clamp(16px,15px + .25vw,18px);-webkit-font-smoothing:antialiased;
+/* mengyang.dev theme: Inter + Inter Tight, Buffalo blue */
+:root{color-scheme:light dark;
+  --bg:light-dark(#FFFFFF,#0B1220);--foot:light-dark(#F5F8FC,#0F1B2E);--card:light-dark(#FFFFFF,#0D1626);
+  --ink:light-dark(#0F172A,#E5E7EB);--body:light-dark(#374151,#CBD5E1);--muted:light-dark(#64748B,#94A3B8);
+  --line:light-dark(#E5E7EB,#1F2937);--border:light-dark(#E2E8F0,#253246);--tint:light-dark(#EEF4FB,#13213A);
+  --accent:light-dark(#005BBB,#6AA8F0);--accent-hover:light-dark(#003D7E,#9CC6F5);--on-accent:light-dark(#FFFFFF,#0B1220);
+  --good:light-dark(#1F7A4D,#5FD39A);--good-tint:light-dark(#EAF7F0,#12291F);
+  --head:"Inter Tight",Inter,system-ui,sans-serif;--font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--font);-webkit-font-smoothing:antialiased;
   min-height:100vh;display:flex;flex-direction:column}
-main{flex:1}
-h1,h2,h3{font-family:var(--disp);color:var(--navy);line-height:1.18;margin:0 0 .4em;font-weight:600}
-a{color:var(--blue-navy)}
-.container{max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4vw,40px)}
-:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
+main{flex:1 0 auto}
+a{color:var(--accent)}
+a:hover{color:var(--accent-hover)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.02em;color:var(--ink);margin:0}
 
-.site-header{position:relative;overflow:hidden;background:linear-gradient(160deg,#08203a,#0B2D4D 52%,#103a61);
-  color:#eaf1f8;padding:clamp(44px,7vw,86px) 0 clamp(36px,5vw,58px)}
-.site-header::after{content:"";position:absolute;right:-6%;bottom:-14%;width:min(56vw,560px);height:min(56vw,560px);
-  background:radial-gradient(circle at 50% 50%,rgba(122,208,195,.20),transparent 62%);pointer-events:none}
-.site-header .container{position:relative;z-index:1}
-.site-header .eyebrow{display:inline-block;font-family:var(--mono);font-size:.74rem;letter-spacing:.26em;
-  text-transform:uppercase;color:#7ad0c3;margin:0 0 14px}
-.site-header h1{color:#fff;font-size:clamp(2rem,1.3rem + 3.4vw,3.2rem);margin:0 0 .3em}
-.site-header h1 .acc{color:#7ad0c3;font-style:italic;font-weight:400}
-.site-header .tagline{color:#cdd9e6;font-size:1.12rem;max-width:60ch;margin:0}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--head);font-weight:700;font-size:19px}
+.brand svg{width:32px;height:32px;flex:none}
+header nav{display:flex;gap:4px}
+header nav a{color:var(--body);text-decoration:none;font-weight:500;font-size:15px;padding:9px 12px;border-radius:10px}
+header nav a:hover{background:var(--tint);color:var(--ink)}
 
-.privacybar{background:var(--light-blue);border-bottom:1px solid var(--line)}
-.privacybar .container{padding-top:9px;padding-bottom:9px;font-size:.88rem;color:var(--ink)}
-.privacybar b{color:var(--navy)}
-.privacybar .ic{color:var(--teal)}
+.hero{padding:clamp(48px,8vw,96px) 0 clamp(28px,4vw,44px)}
+.hero h1{font-size:clamp(36px,5.4vw,56px);line-height:1.05;max-width:20ch}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--body);font-size:clamp(17px,1.6vw,19px);max-width:62ch;margin:20px 0 0}
+.privacy{display:inline-flex;gap:10px;align-items:flex-start;margin-top:26px;background:var(--good-tint);color:var(--good);
+  border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.5;max-width:62ch}
+.privacy svg{flex:none;margin-top:2px}
+.privacy b{font-weight:600}
 
-main{padding:clamp(28px,5vw,52px) 0}
-.intro{max-width:70ch}
+.tools{padding:8px 0 clamp(56px,8vw,96px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+/* the cards follow the research boxes on mengyang.dev */
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:clamp(24px,3vw,36px);text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+a.card:hover{border-color:var(--accent);box-shadow:0 10px 28px rgba(15,23,42,.08);color:inherit}
+.card .ic{width:30px;height:30px;color:var(--accent);margin-bottom:22px}
+.card h3{font-size:clamp(24px,2.4vw,28px);line-height:1.15;margin-bottom:12px}
+.card p{color:var(--body);margin:0 0 18px}
+.card ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0 0 24px}
+.card li{background:var(--tint);color:var(--accent);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:500}
+.card .go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--accent);color:var(--on-accent);
+  border-radius:10px;padding:11px 18px;font-weight:600;font-size:15px;min-height:44px}
+a.card:hover .go{background:var(--accent-hover)}
+.card .meta{color:var(--muted);font-size:14px;margin-top:12px}
 
-.tools{margin-top:38px}
-.tools h2{font-size:1.5rem;margin-bottom:14px}
-.card-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,560px))}
-@media (max-width:640px){.card-grid{grid-template-columns:1fr}}
-
-.tcard{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);
-  border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);text-decoration:none;color:inherit;
-  transition:border-color .15s,transform .15s}
-a.tcard:hover{border-color:var(--teal);transform:translateY(-2px)}
-.tcard .tnum{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
-.tcard h3{font-size:1.3rem;margin:0 0 .35em}
-.tcard .tdesc{color:var(--ink);font-size:.96rem;margin:0 0 14px}
-.ttopics{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0}
-.ttopics li{font-family:var(--mono);font-size:.62rem;letter-spacing:.04em;text-transform:uppercase;
-  background:var(--light-blue);color:var(--blue-navy);border-radius:999px;padding:3px 10px}
-.tcard-action{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  background:var(--blue-navy);color:#fff;border-radius:10px;padding:12px 18px;font-weight:600;min-height:46px;
-  transition:background .15s}
-a.tcard:hover .tcard-action{background:#12568b}
-.tcard .tmeta{margin-top:10px;color:var(--muted);font-size:.82rem}
-
-.tcard.lab{border-top:3px solid var(--teal)}
-.tcard.soon{background:repeating-linear-gradient(135deg,#fff,#fff 12px,#faf6ec 12px,#faf6ec 24px);
-  border:1px dashed var(--muted-blue);box-shadow:none;opacity:.94}
-.tcard.soon h3{color:var(--muted)}
-.tcard-action.disabled{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;
-  background:transparent;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:12px 18px;
-  font-weight:600;font-style:italic;cursor:not-allowed}
-
-.site-footer{position:relative;overflow:hidden;background:linear-gradient(160deg,#08203a,#0B2D4D 60%,#103a61);
-  color:#cdd9e6;padding:34px 0 50px;margin-top:auto;font-size:.9rem}
-.site-footer::after{content:"";position:absolute;right:-4%;bottom:-32%;width:min(42vw,360px);height:min(42vw,360px);
-  background:radial-gradient(circle at 50% 50%,rgba(122,208,195,.16),transparent 64%);pointer-events:none}
-.site-footer .container{position:relative;z-index:1}
-.site-footer strong{color:#fff}
-.site-footer a{color:#eaf1f8;text-decoration:none}
-.site-footer a:hover{text-decoration:underline}
-.foot-notice{font-size:.82rem;color:#9fb2c6;margin-top:8px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer{background:var(--foot);border-top:1px solid var(--line);padding:30px 0 40px;font-size:14px;color:var(--muted)}
+footer p{margin:0 0 6px}
+footer .first{color:var(--ink);font-weight:500}
+footer a{color:inherit}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="container">
-    <h1>Tools for <span class="acc">speech-language pathology</span></h1>
-    <p class="tagline">A growing collection of free, browser-based tools for speech-language pathology teaching and clinical training.</p>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"/><path d="M9 12h14M9 17h9M9 22h12" stroke="var(--on-accent)" stroke-width="2.4" stroke-linecap="round"/></svg>SLP Tools</a>
+    <nav aria-label="Main">
+      <a href="#tools">Tools</a>
+      <a href="credits.html">Credits</a>
+      <a href="https://mengyang.dev">mengyang.dev</a>
+    </nav>
   </div>
 </header>
 
-<div class="privacybar">
-  <div class="container"><span class="ic">🔒</span> <b>Private by design:</b> every tool runs entirely on your
-    device. Child and clinical language samples are never uploaded to any server.</div>
-</div>
-
 <main>
-  <div class="container">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Tools for <span>speech-language pathology</span></h1>
+      <p>Free, focused web tools for SLP students, clinicians and researchers. Each one opens in your browser and needs no account or install.</p>
+      <div class="privacy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <span><b>Private by design.</b> Every tool runs entirely on your device. Child and clinical language samples are never uploaded.</span></div>
+    </div>
+  </section>
 
-    <section class="intro">
-      <p>A growing set of small, focused web tools for SLP students, clinicians, and researchers. Each one opens
-         in your browser and needs no account or install.</p>
-    </section>
+  <section class="tools" id="tools" aria-label="Tools">
+    <div class="wrap grid">
 
-    <section class="tools" aria-label="Tools">
-      <h2>Tools</h2>
-      <div class="card-grid">
+      <a class="card" href="./sample-lab/">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 11h11M4 16h8"/><circle cx="18" cy="17" r="3"/><path d="m20.2 19.2 1.8 1.8"/></svg>
+        <h3>Sample Lab</h3>
+        <p>Language sample analysis for CHAT transcripts. Open a .cha file or type a sample, check it for CHAT errors, add and review the %mor tier automatically, then see MLU, Brown's morphemes, word classes and lexical diversity, with every number traced back to the words it came from.</p>
+        <ul aria-label="What it does">
+          <li>Automatic %mor (CLAN MOR or Stanza)</li>
+          <li>MLU · MLU-w</li>
+          <li>Brown's 14 morphemes</li>
+          <li>Word classes</li>
+          <li>TTR · VOCD</li>
+          <li>Age comparison (KIDEVAL)</li>
+        </ul>
+        <span class="go">Open Sample Lab →</span>
+        <span class="meta">Sample transcripts included · checked against CLAN</span>
+      </a>
 
-        <a class="tcard" href="./chatlens/">
-          <span class="tnum">Ready to use</span>
-          <h3>ChatLens</h3>
-          <p class="tdesc">Language sample analysis for CHAT/CLAN transcripts. Drop in a <span style="font-family:var(--mono);font-size:.85em">.cha</span>
-             file and see MLU, morphemes, lexical diversity and more, with a word-by-word transcript view showing
-             exactly how every number is derived, and worked formulas that plug in the file's own numbers.</p>
-          <ul class="ttopics" aria-label="What it does">
-            <li>MLU · MLT · MLU5</li>
-            <li>Brown’s morphemes</li>
-            <li>Lexical classes</li>
-            <li>TTR · MATTR · VOCD</li>
-            <li>Inline word tagging</li>
-            <li>Worked formulas</li>
-          </ul>
-          <span class="tcard-action">Open ChatLens →</span>
-          <span class="tmeta">Works offline after first load · sample transcripts included</span>
-        </a>
+      <a class="card" href="./aphasia-map/">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="7" r="2.2"/><circle cx="9" cy="19" r="2.2"/><path d="M7.1 6.3 16.8 6.8M6 8l2.3 8.9M17.6 8.8 10.6 17.4"/></svg>
+        <h3>AI for Aphasia Map</h3>
+        <p>An interactive map of 412 peer-reviewed studies (2010 to mid-2026) that applied artificial intelligence, machine learning, or speech and language technology to aphasia, organized into twelve research communities. Search, filter by method, population and evidence, and open any study.</p>
+        <ul aria-label="What it does">
+          <li>412 studies</li>
+          <li>12 communities</li>
+          <li>Hubs &amp; bridges</li>
+          <li>Filters &amp; search</li>
+          <li>CSV · BibTeX export</li>
+        </ul>
+        <span class="go">Open the map →</span>
+        <span class="meta">Companion to a scoping review · snapshot as of July 2026</span>
+      </a>
 
-        <a class="tcard" href="./aphasia-map/">
-          <span class="tnum">Ready to use</span>
-          <h3>AI for Aphasia Map</h3>
-          <p class="tdesc">An interactive map of 412 peer-reviewed studies (2010 to mid-2026) that applied artificial
-             intelligence, machine learning, or speech and language technology to aphasia, organized into twelve
-             research communities. Search, filter by method, population, and evidence, and open any study.</p>
-          <ul class="ttopics" aria-label="What it does">
-            <li>412 studies</li>
-            <li>12 communities</li>
-            <li>Hubs &amp; bridges</li>
-            <li>Filters &amp; search</li>
-            <li>CSV · BibTeX export</li>
-          </ul>
-          <span class="tcard-action">Open the map →</span>
-          <span class="tmeta">Companion to a scoping review · snapshot as of July 2026</span>
-        </a>
-
-      </div>
-    </section>
-
-  </div>
+    </div>
+  </section>
 </main>
 
-<footer class="site-footer">
-  <div class="container">
-    <p class="foot-links"><strong>SLP Tools</strong> &nbsp;&middot;&nbsp; <a href="credits.html">Credits &amp; licensing</a>
-       &nbsp;&middot;&nbsp; by <a href="https://mengyang.dev">Mengyang Qiu</a></p>
-    <p class="foot-notice">Source code is licensed under the <a href="https://opensource.org/licenses/MIT">MIT License</a>.
-       Except where otherwise noted, original documentation and sample data &copy; 2026 Mengyang Qiu is licensed under
-       <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Third-party libraries retain their
-       original licenses.</p>
+<footer>
+  <div class="wrap">
+    <p class="first">© 2026 Mengyang Qiu · Designed in collaboration with Claude</p>
+    <p><a href="credits.html">Credits &amp; licensing</a> · <a href="https://mengyang.dev">mengyang.dev</a></p>
+    <p>Source code is MIT licensed, except where a tool notes otherwise (Sample Lab's built-in CLAN tagger is GNU GPL v2). Original documentation and sample data © 2026 Mengyang Qiu, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Third-party libraries keep their own licenses.</p>
   </div>
 </footer>
 

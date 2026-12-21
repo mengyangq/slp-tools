@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
-  <script type="module" crossorigin src="./assets/index-Ce7X9WEK.js"></script>
+  <script type="module" crossorigin src="./assets/index-B6dP_PO3.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-Dw1oeEaP.css">
 </head>
 <body>
@@ -114,7 +114,7 @@ Kid: &lt;I can&gt; [/] I can get it.</textarea>
     </div>
     <div id="tagStep" class="panel">
       <h3>This file has no %mor tier yet</h3>
-      <p>MLU in morphemes, Brown's morphemes, word classes and VOCD all read the %mor tier, which says what each word is and which morphemes it has. Sample Lab can add it on this computer. Nothing is uploaded.</p>
+      <p>MLU in morphemes, Brown's morphemes, word classes and VOCD all read the %mor tier, which says what each word is and which morphemes it has. Sample Lab can add it now.</p>
       <div id="tagChoice">
         <label class="radio"><input type="radio" name="tagger" value="mor" checked><span><b>CLAN MOR</b> (recommended)<br><span class="note">The same MOR, POST and POSTMORTEM steps as CLAN, with the TalkBank English grammar. Classic %mor, about a second.</span></span></label>
         <label class="radio"><input type="radio" name="tagger" value="ud" id="udRadio"><span><b>Stanza, as in Batchalign</b><br><span class="note" id="udNote">UD-style %mor, the format TalkBank&#8217;s newer Batchalign writes. <a href="#about/ud">More</a></span></span></label>
@@ -203,30 +203,52 @@ Kid: &lt;I can&gt; [/] I can get it.</textarea>
 <div id="v-about" class="view" hidden>
   <section class="band"><div class="wrap about">
     <h2>About Sample Lab</h2>
-    <p class="lead">Sample Lab helps student clinicians transcribe, check and analyze child language samples in CHAT format. Everything runs in your browser: transcripts never leave your computer.</p>
+    <p class="lead">Sample Lab is for transcribing, checking and analyzing child language samples in CHAT, the format used by CLAN and CHILDES. It runs entirely in your browser, so transcripts stay on your computer.</p>
     <div class="toc"><a href="#about/mor">Automatic %mor</a><a href="#about/measures">How each measure is counted</a><a href="#about/checked">Checked against CLAN</a><a href="#about/credits">Credits and references</a></div>
 
     <h3 id="a-mor">Automatic %mor</h3>
-    <p>Morpheme counts, Brown's morphemes, word classes and VOCD all need a %mor tier, which says what each word is and which morphemes it has. In CLAN you add it by running MOR. Sample Lab can add it for you, for English transcripts: press <b>Add %mor automatically</b> above the transcript.</p>
-    <p>The tagger is CLAN's own programs, compiled to run inside the browser: <b>MOR</b> looks up every possible analysis of each word in the TalkBank English grammar, <b>POST</b> picks the most likely one in context, and <b>POSTMORTEM</b> applies the grammar's final clean-up rules. These are the same three steps CLAN runs, so the result is what CLAN would give. It then runs CLAN's <b>MEGRASP</b>, which adds a <b>%gra</b> line: a dependency parse saying which word each word depends on and how (subject, object, determiner and so on). A typical transcript takes well under a second, and nothing is uploaded.</p>
-    <p>Skim the %mor lines before you trust the numbers. On 60 CHILDES English transcripts (61,699 words), Sample Lab's %mor matched the published %mor for 99.8% of words; most differences were <i>be</i> tagged as copula instead of auxiliary or the other way round. The %gra lines were identical to native CLAN's MEGRASP on the same files, and identical to the published %gra wherever the %mor matched (70,003 entries). After you edit %mor in the review step, %gra is redone to match. Only English is supported; for other languages, run MOR in CLAN and open the tagged file.</p>
+    <p>MLU in morphemes, Brown's morphemes, word classes and VOCD all need a %mor tier: a line under each utterance that gives every word's part of speech, stem and bound morphemes. For example, <i>dogs</i> becomes <code>n|dog-PL</code>. In CLAN you add it by running MOR. In Sample Lab, a file without %mor goes through an <b>Add %mor</b> step before analysis (English only).</p>
+    <p>The default tagger is CLAN itself. Sample Lab runs the same programs CLAN does, built from CLAN's source code:</p>
+    <ul>
+      <li><b>MOR</b> lists every possible analysis of each word from the TalkBank English grammar.</li>
+      <li><b>POST</b> picks the most likely analysis in context.</li>
+      <li><b>POSTMORTEM</b> applies the grammar's final rules.</li>
+      <li><b>MEGRASP</b> adds a <b>%gra</b> tier, a dependency parse showing which word each word attaches to and how (subject, object, determiner and so on).</li>
+    </ul>
+    <p>The output is what CLAN gives. On 60 CHILDES English transcripts (61,699 words), it matched the published %mor on 99.8% of words. Most differences were <i>be</i> tagged as copula where the published file has auxiliary, or the reverse. %gra matched the published %gra wherever %mor matched. You can correct any %mor entry in the review step, and %gra is redone to match. For other languages, run MOR in CLAN and open the tagged file here.</p>
     <h4 id="a-ud">The other option: Stanza, as in Batchalign</h4>
-    <p>TalkBank's newer tool, <a href="https://github.com/TalkBank/batchalign2" target="_blank" rel="noopener">Batchalign</a>, tags transcripts with Stanford's neural tagger <a href="https://stanfordnlp.github.io/stanza/" target="_blank" rel="noopener">Stanza</a> and writes a different style of %mor, using Universal Dependencies tags: <code>noun|dog-Plur</code> where MOR writes <code>n|dog-PL</code>. Sample Lab can add that style too. It runs the same Stanza English models Batchalign uses (part of speech with its character language model, and the lemma dictionary), rewritten to run in the browser, and writes each word the way Batchalign does.</p>
-    <p>There are two ways to run it. <b>Quick</b> runs the tagger only: %mor, no %gra, and <code>-Acc</code> on object nouns comes from a word-order rule. <b>Full Batchalign</b> also runs Stanza&#8217;s dependency parser (the same English model Batchalign uses, rewritten the same way), so the file gets a %gra tier and <code>-Acc</code> comes from the parse, just as in Batchalign. The tagger is a 28 MB download the first time; the parser is another 37 MB and roughly doubles the time (about 20 seconds for a 120-utterance sample on a laptop).</p>
-    <p>We checked both against real Batchalign (0.10.16) on 43 CHILDES English transcripts, 10,422 utterances. Quick: 98.7% of %mor entries identical, 99.6% with the same part of speech. Full: 99.4% of %mor entries and 99.2% of %gra entries identical (99.5% with the same head word). What is left is mostly rare words such as <i>peekaboo</i> or <i>thankyou</i>, and a few close calls in the parse.</p>
-    <p>MOR stays the recommended choice: KIDEVAL's age comparisons and most published LSA work use MOR's %mor, and the two styles can give slightly different counts (the farm sample's MLU is 3.62 morphemes with MOR, 3.68 with Stanza).</p>
+    <p>TalkBank's newer tool, <a href="https://github.com/TalkBank/batchalign2" target="_blank" rel="noopener">Batchalign</a>, tags with Stanford's neural tagger <a href="https://stanfordnlp.github.io/stanza/" target="_blank" rel="noopener">Stanza</a>. It writes %mor with Universal Dependencies labels: <code>noun|dog-Plur</code> where MOR writes <code>n|dog-PL</code>. Sample Lab runs the same Stanza English models and formats each word the way Batchalign does. There are two modes:</p>
+    <ul>
+      <li><b>Quick</b> tags parts of speech and morphemes only (a 28 MB download the first time).</li>
+      <li><b>Full Batchalign</b> also runs Stanza's dependency parser (another 37 MB, about twice as slow). It adds %gra, and object nouns get <code>-Acc</code> from the parse, as in Batchalign.</li>
+    </ul>
+    <p>On 43 CHILDES English transcripts (10,422 utterances), compared with Batchalign 0.10.16:</p>
+    <ul>
+      <li><b>Quick</b> matched 98.7% of %mor entries exactly.</li>
+      <li><b>Full</b> matched 99.4% of %mor entries and 99.2% of %gra entries.</li>
+    </ul>
+    <p>Most differences were rare words such as <i>peekaboo</i>.</p>
+    <p>We recommend MOR. KIDEVAL's age comparisons and most published LSA research use MOR-style %mor, and the two styles can give slightly different counts. The farm sample's MLU is 3.62 morphemes with MOR and 3.68 with Stanza.</p>
 
     <h3 id="a-measures">How each measure is counted</h3>
-    <p>Each tab in Analyze shows its own entry under “How is this counted?” and “Same thing in CLAN”. Here they are together. In the commands, replace <code>CHI</code> with the speaker code and <code>file.cha</code> with your file.</p>
+    <p>Each Analyze tab explains its own measure. Here they are all together. In the CLAN commands, replace <code>CHI</code> with the speaker code and <code>file.cha</code> with your file name.</p>
     <div class="tbl"><table class="data"><thead><tr><th>Measure</th><th>How it's counted</th><th>Same thing in CLAN</th></tr></thead><tbody id="aboutMeasures"></tbody></table></div>
 
     <h3 id="a-checked">Checked against CLAN</h3>
-    <p>On the farm-play sample (child, 114 counted utterances), Sample Lab and CLAN (May 2026 build) give the same results: MLU in morphemes 3.623 (413 morphemes), MLU in words 3.167, 102 different and 372 total words, the 14 Brown's morpheme counts from KIDEVAL, and VOCD within run-to-run variation (CLAN 23.6 to 23.8). Automated tests run these comparisons on every change.</p>
+    <p>On the farm-play sample (114 counted child utterances), Sample Lab and CLAN give the same results:</p>
+    <ul>
+      <li>MLU in morphemes: 3.623 (413 morphemes)</li>
+      <li>MLU in words: 3.167</li>
+      <li>Different and total words: 102 and 372</li>
+      <li>All 14 Brown's morpheme counts, as KIDEVAL reports them</li>
+      <li>VOCD: the same, within its normal run-to-run variation (CLAN gives 23.6 to 23.8)</li>
+    </ul>
+    <p>Automated tests repeat these comparisons whenever the code changes.</p>
 
     <h3 id="a-credits">Credits and references</h3>
-    <p>Sample Lab builds on the work of <a href="https://talkbank.org" target="_blank" rel="noopener">TalkBank</a> and <a href="https://childes.talkbank.org" target="_blank" rel="noopener">CHILDES</a>, led by Brian MacWhinney at Carnegie Mellon University. The CHAT transcription format, the CLAN programs, the English MOR grammar, KIDEVAL and its comparison database all come from TalkBank. Please cite TalkBank when you use these tools in teaching or research.</p>
+    <p>Sample Lab builds on <a href="https://talkbank.org" target="_blank" rel="noopener">TalkBank</a> and <a href="https://childes.talkbank.org" target="_blank" rel="noopener">CHILDES</a>, led by Brian MacWhinney at Carnegie Mellon University. CHAT, CLAN, the English MOR grammar, KIDEVAL and its comparison database all come from TalkBank. Please cite TalkBank when you use them in teaching or research.</p>
     <ul>
-      <li><b>CLAN</b> (MOR, POST, POSTMORTEM) © Brian MacWhinney, released under the GNU General Public License v2. Sample Lab runs CLAN’s own source code (the July 2026 release from TalkBank), compiled to WebAssembly with a small patch so it runs in a browser; the build script and patch are kept with Sample Lab’s source.</li>
+      <li><b>CLAN</b> (MOR, POST, POSTMORTEM, MEGRASP) © Brian MacWhinney, GNU General Public License v2. Sample Lab runs CLAN’s source code (July 2026 release), compiled for the browser with a small patch. The build script and patch are kept with Sample Lab’s source.</li>
       <li><b>English MOR grammar</b> from the TalkBank MOR repository.</li>
       <li><b>Stanza</b> English models (part of speech, dependency parser, character language model, lemma dictionary) © Stanford NLP Group, Apache License 2.0. Qi, Zhang, Zhang, Bolton &amp; Manning (2020), Stanza: A Python natural language processing toolkit for many human languages, <i>ACL System Demonstrations</i>.</li>
       <li><b>Batchalign</b> %mor rendering rules (ported from its <code>ud</code> module) © TalkBank, BSD 3-Clause.</li>
@@ -244,7 +266,7 @@ Kid: &lt;I can&gt; [/] I can get it.</textarea>
 </div>
 </main>
 
-<footer><div class="wrap"><div>© 2026 Mengyang Qiu · Designed in collaboration with Claude</div>Sample Lab <span id="ver"></span> · Everything runs in your browser; nothing is uploaded. · Built on <a href="https://talkbank.org" target="_blank" rel="noopener">TalkBank</a> and CLAN (© Brian MacWhinney, GNU GPL v2). <a href="#about">About and credits</a></div></footer>
+<footer><div class="wrap"><div>© 2026 Mengyang Qiu · Designed in collaboration with Claude</div>Sample Lab <span id="ver"></span> · Built on <a href="https://talkbank.org" target="_blank" rel="noopener">TalkBank</a> and CLAN (© Brian MacWhinney, GNU GPL v2). <a href="#about">About and credits</a></div></footer>
 
 
 </body>

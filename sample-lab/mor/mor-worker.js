@@ -1,8 +1,8 @@
 /* Sample Lab: CLAN MOR + POST + POSTMORTEM running in the browser (WebAssembly).
    Nothing leaves the computer: the transcript is tagged inside this worker.
    Built from CLAN's own C++ source (Brian MacWhinney, GPL v2) with the TalkBank
-   English MOR grammar. Message in:  {id, cha}   Message out: {id, ok, cha, log, ms} */
-importScripts('clan-mor.js', 'clan-post.js', 'clan-postmortem.js', 'grammar-eng.js');
+   English MOR grammar. Message in:  {id, cha, only?: 'gra'}   Message out: {id, ok, cha, log, ms} */
+importScripts('clan-mor.js', 'clan-post.js', 'clan-postmortem.js', 'clan-megrasp.js', 'grammar-eng.js');
 
 let grammarFiles = null; // [[path, Uint8Array]]
 
@@ -39,14 +39,18 @@ async function runTool(factory, args, input, withGrammar, log) {
 }
 
 self.onmessage = async (ev) => {
-  const { id, cha } = ev.data; const log = []; const t0 = performance.now();
+  const { id, cha, only } = ev.data; const log = []; const t0 = performance.now();
   try {
     await loadGrammar();
     let text = cha.endsWith('\n') ? cha : cha + '\n';
-    text = await runTool(createMor, ['+L/lib/'], text, 'all', log);
-    text = await runTool(createPost, ['+d/lib/post.db'], text, ['/lib/post.db'], log);
-    text = await runTool(createPostmortem, ['+L/lib/'], text, ['/lib/postmortem.cut'], log);
-    if (!/^%mor:/m.test(text)) throw new Error('MOR produced no %mor lines. ' + log.slice(-4).join(' '));
+    if (only !== 'gra') {
+      text = await runTool(createMor, ['+L/lib/'], text, 'all', log);
+      text = await runTool(createPost, ['+d/lib/post.db'], text, ['/lib/post.db'], log);
+      text = await runTool(createPostmortem, ['+L/lib/'], text, ['/lib/postmortem.cut'], log);
+      if (!/^%mor:/m.test(text)) throw new Error('MOR produced no %mor lines. ' + log.slice(-4).join(' '));
+    }
+    // MEGRASP: CLAN's dependency parser writes %gra from %mor (it replaces any %gra already there)
+    text = await runTool(createMegrasp, ['+M/lib/'], text, ['/lib/megrasp.mod'], log);
     self.postMessage({ id, ok: true, cha: text, log, ms: Math.round(performance.now() - t0) });
   } catch (e) {
     self.postMessage({ id, ok: false, error: String(e && e.message || e), log });
